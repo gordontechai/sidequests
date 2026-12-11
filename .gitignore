@@ -1,0 +1,16 @@
+# your private settings and data: never commit these
+config.json
+players.json
+quests.db
+quests.db-*
+.env
+.env.*
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.log
+*.bak-*

@@ -1,0 +1,12 @@
+{
+  "base_url": "https://quests.example.com",
+  "auth": "link",
+  "public": true,
+  "units": "mi",
+  "ntfy_server": "https://ntfy.sh",
+  "home": {"lat": 48.14, "lng": 11.58},
+  "players": [
+    {"id": "p1", "name": "Alex", "key": "REPLACE-WITH-A-LONG-RANDOM-KEY-1", "ntfy": "sq-REPLACE-WITH-A-RANDOM-TOPIC-1"},
+    {"id": "p2", "name": "Sam", "key": "REPLACE-WITH-A-LONG-RANDOM-KEY-2", "ntfy": "sq-REPLACE-WITH-A-RANDOM-TOPIC-2"}
+  ]
+}

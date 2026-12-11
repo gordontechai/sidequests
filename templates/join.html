@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1b1630">
+<title>Side Quests</title>
+<link rel="manifest" href="/static/manifest.json">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<link rel="icon" href="/static/icon-192.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1b1630;color:#f6f1ff;
+  font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif}
+.card{width:min(420px,88vw);background:#2a2348;border-radius:22px;padding:24px}
+h1{margin:0 0 8px;font-size:26px} h1 span{color:#ff7b8a}
+p{color:#b7aed3;line-height:1.45;margin:0 0 14px}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:0;background:#342b58;color:#f6f1ff;font:inherit}
+button{margin-top:12px;width:100%;padding:14px;border:0;border-radius:14px;background:#ff7b8a;color:#1b1630;font:inherit;font-weight:800}
+#err{color:#ffb86b;min-height:1.2em;margin-top:10px}
+</style>
+</head>
+<body>
+<form class="card" id="f">
+  <h1>Side <span>Quests</span></h1>
+  <p>Paste your invite link (or just the key at the end of it) to sign in on this device.</p>
+  <input id="k" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/join/…">
+  <button>Sign in</button>
+  <p id="err"></p>
+</form>
+<script>
+document.getElementById("f").onsubmit=e=>{e.preventDefault();
+  const key=document.getElementById("k").value.trim().replace(/[\/#?]+$/,"").split("/").pop();
+  if(!/^[A-Za-z0-9_-]{24,}$/.test(key)){document.getElementById("err").textContent="That does not look like an invite link.";return;}
+  location.href="/join/"+key;};
+</script>
+</body>
+</html>

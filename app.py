@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent
 CONF = Path(os.environ.get("SIDEQUESTS_CONF", ROOT / "config.json"))
 DB = Path(os.environ.get("SIDEQUESTS_DB", ROOT / "quests.db"))
 DEV = os.environ.get("SIDEQUESTS_DEV") == "1"
+THEMES = ("miami",)   # optional looks; anything else = the default plum and coral
 MIN_KEY = 24   # shortest sign-in key accepted in "link" mode
 ICONS = ["☕", "🛒", "👕", "🍔", "💊", "📦", "🧹", "🐶", "🌹", "⛽", "🎁", "⭐", "🧺", "🍕", "🔧", "💌"]
 
@@ -48,6 +49,11 @@ def conf():
     if "conf" not in g:
         g.conf = json.loads(CONF.read_text())
     return g.conf
+
+
+def theme():
+    t = conf().get("theme")
+    return t if t in THEMES else ""
 
 
 def auth_mode():
@@ -212,12 +218,12 @@ def index():
     p = me()
     if not p:
         if not DEV and auth_mode() == "link":   # a page to paste the invite link into
-            return render_template("join.html"), 403
+            return render_template("join.html", theme=theme()), 403
         abort(403)
     c = conf()
     home = c.get("home") if isinstance(c.get("home"), dict) else None
     resp = app.make_response(render_template("index.html", icons=ICONS, me=p, dev=DEV, home=home,
-                                             km=c.get("units") == "km"))
+                                             km=c.get("units") == "km", theme=theme()))
     if DEV and request.args.get("as"):
         resp.set_cookie("sq_as", request.args["as"], samesite="Lax")
     return resp

@@ -6,6 +6,9 @@ push notification, sees it on a map, taps **On it!**, then **Done ✓**, and col
 the hearts.
 
 <img src="docs/screenshot.png" width="300" alt="A new quest arriving on the second player's phone">
+<img src="docs/screenshot-miami.png" width="300" alt="The optional Miami neon-sunset theme">
+
+Left: the default look. Right: the optional `"theme": "miami"`.
 
 - One Python file (Flask), one HTML page, one SQLite file. No build step, no accounts database.
 - Push notifications through [ntfy](https://ntfy.sh) (free, no account needed).
@@ -41,7 +44,7 @@ Then point your HTTPS front end at `127.0.0.1:8230`, and on each phone:
 3. Install the ntfy app and subscribe to that player's **ntfy topic** (printed by
    `make_config.py`) to get the pushes.
 
-`make_config.py --help` lists the options: `--units km`, `--home LAT LNG` (where the map
+`make_config.py --help` lists the options: `--units km`, `--theme miami`, `--home LAT LNG` (where the map
 starts), `--ntfy-server` (your own ntfy), `--no-push`.
 
 To keep it running, there is an example systemd unit in [`deploy/sidequests.service`](deploy/sidequests.service).
@@ -94,6 +97,7 @@ request, so edits need no restart. See [`config.example.json`](config.example.js
 | `access_team`, `access_aud` | Access mode only: your Zero Trust team name and the application's AUD tag. |
 | `ntfy_server` | Default `https://ntfy.sh`. |
 | `units` | `"mi"` or `"km"`. |
+| `theme` | Leave out for the default plum and coral look, or `"miami"` for neon sunset colours (hot pink, orange, teal). |
 | `home` | Optional `{"lat": …, "lng": …}`: where the map starts when there are no pins. |
 
 Other environment variables: `SIDEQUESTS_DB` (path of the SQLite file, default `quests.db`

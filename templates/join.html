@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"{% if theme %} data-theme="{{ theme }}"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,6 +19,11 @@ p{color:#b7aed3;line-height:1.45;margin:0 0 14px}
 input{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:0;background:#342b58;color:#f6f1ff;font:inherit}
 button{margin-top:12px;width:100%;padding:14px;border:0;border-radius:14px;background:#ff7b8a;color:#1b1630;font:inherit;font-weight:800}
 #err{color:#ffb86b;min-height:1.2em;margin-top:10px}
+[data-theme=miami] body{background:#150a2e}
+[data-theme=miami] .card{background:#26124d;box-shadow:0 0 26px #ff2e9744}
+[data-theme=miami] h1 span{background:linear-gradient(90deg,#ff2e97,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=miami] input{background:#371a6b}
+[data-theme=miami] button{background:linear-gradient(135deg,#ff2e97,#ff9a3c);color:#2a0618}
 </style>
 </head>
 <body>

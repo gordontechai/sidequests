@@ -26,6 +26,7 @@ def main():
     ap.add_argument("--out", default=os.environ.get("SIDEQUESTS_CONF", Path(__file__).resolve().parent / "config.json"))
     ap.add_argument("--home", nargs=2, type=float, metavar=("LAT", "LNG"), help="where the map starts (optional)")
     ap.add_argument("--units", choices=["mi", "km"], default="mi")
+    ap.add_argument("--theme", choices=["default", "miami"], default="default", help="miami = neon sunset colours")
     ap.add_argument("--ntfy-server", default="https://ntfy.sh")
     ap.add_argument("--no-push", action="store_true", help="leave the ntfy topics empty (no notifications)")
     ap.add_argument("--access-team", help="Cloudflare Zero Trust team name (the part before .cloudflareaccess.com)")
@@ -67,6 +68,8 @@ def main():
             "units": a.units, "ntfy_server": a.ntfy_server.rstrip("/"), "players": players}
     if access:
         conf["access_team"], conf["access_aud"] = a.access_team.lower(), a.access_aud
+    if a.theme != "default":
+        conf["theme"] = a.theme
     if a.home:
         conf["home"] = {"lat": a.home[0], "lng": a.home[1]}
 

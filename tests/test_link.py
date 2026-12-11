@@ -104,6 +104,22 @@ class Link(R.Base):
         self.assertIn("HOME=null", page)
 
 
+class Theme(R.Base):
+    def test_theme_is_opt_in_and_only_known_names_reach_the_page(self):
+        link_conf()
+        self.assertNotIn(b"<html lang=\"en\" data-theme", self.c.get("/").data)
+        self.c.get(f"/join/{K1}")
+        self.assertNotIn('<html lang="en" data-theme', self.c.get("/").get_data(as_text=True))
+        link_conf(theme="miami")
+        self.assertIn('<html lang="en" data-theme="miami">', self.c.get("/").get_data(as_text=True))
+        self.c.delete_cookie("sq_key")
+        self.assertIn(b'data-theme="miami"', self.c.get("/").data)   # the paste page too
+        self.c.get(f"/join/{K1}")
+        for bad in ('"><script>', "MIAMI", 7, ["miami"]):
+            link_conf(theme=bad)
+            self.assertNotIn('<html lang="en" data-theme', self.c.get("/").get_data(as_text=True))
+
+
 class AccessTeam(R.Base):
     def test_missing_team_signs_nobody_in(self):
         p = Path(os.environ["SIDEQUESTS_CONF"])
